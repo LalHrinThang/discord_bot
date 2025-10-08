@@ -1,26 +1,49 @@
 import os
 import discord
+import random
 from discord.ext import commands
 from dotenv import load_dotenv
+from datetime import datetime
 
 load_dotenv()  # Load environment variables from .env file 
+TOKEN = os.getenv("DISCORD_TOKEN")
 
+# Set up intents
 intents = discord.Intents.default()
-intents.message_content = True  # needed for reading commands
+intents.message_content = True  # Enable access to message content  
 
-bot = commands.Bot(command_prefix='!', intents=intents)
+bot = commands.Bot(command_prefix="/", intents=intents)
+
+# List of quotes
+quotes = [
+    "Keep pushing forward, no matter what.",
+    "The harder you work for something, the greater you’ll feel when you achieve it.",
+    "Don’t watch the clock; do what it does. Keep going.",
+    "Success doesn’t just find you. You have to go out and get it."
+]
 
 @bot.event
 async def on_ready():
-    print(f'✅ Logged in as {bot.user} (ID: {bot.user.id})')
+    print(f"Logged in as {bot.user.name} (ID: {bot.user.id})")
+    
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f"Hello,{ctx.author.name}!")
+    
+@bot.command()
+async def time(ctx):
+    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    await ctx.send(f"Current date and time: {now}")
+    
+@bot.command()
+async def quote(ctx):
+    quote = random.choice(quotes)
+    await ctx.send(quote)
 
 @bot.command()
-async def ping(ctx):
-    await ctx.send("Pong! 🏓")
+async def roll(ctx):
+    num = random.randint(1, 6)
+    await ctx.send(f"You rolled a number : {num}")
 
-# Run the bot
-TOKEN = os.getenv("DISCORD_TOKEN")
-if not TOKEN:
-    print("❌ Please set the DISCORD_TOKEN environment variable.")
-else:
-    bot.run(TOKEN)
+bot.run(TOKEN)  # Bot token from environment variable
+
