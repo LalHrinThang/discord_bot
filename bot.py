@@ -62,9 +62,6 @@ async def on_message(message):
     elif "bye" in msg or "goodbye" in msg:
         await message.channel.send(f"Goodbye, {message.author.name}! See you next time.")
 
-@bot.command()
-async def hello(ctx):
-    await ctx.send(f"Hello, {ctx.author.name}!")
 
 @bot.command()
 async def time(ctx):
