@@ -78,5 +78,10 @@ async def roll(ctx):
     num = random.randint(1, 6)
     await ctx.send(f"You rolled a number : {num}")
 
+@bot.command()
+async def flip(ctx):
+    result = random.choice(["Heads", "Tails"])
+    await ctx.send(f"The coin landed on: {result}")
+
 bot.run(TOKEN)  # Bot token from environment variable
 
