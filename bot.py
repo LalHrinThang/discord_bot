@@ -49,6 +49,9 @@ async def on_message(message):
         return # Prevent bot from responding to its own messages and causing loops
     
     msg = message.content.lower() # Convert message to lowercase for easier matching
+    if msg.startswith("/"): 
+        await bot.process_commands(message)
+        return
     
     if "hello" in msg or "hi" in msg:
         await message.channel.send(f"Hey there, {message.author.name}!")
@@ -59,6 +62,8 @@ async def on_message(message):
         await message.channel.send(quote)
     elif "bye" in msg or "goodbye" in msg:
         await message.channel.send(f"Goodbye, {message.author.name}! See you next time.")
+    
+    await bot.process_commands(message)  # Ensure commands are still processed
 
 @bot.command()
 async def hello(ctx):
