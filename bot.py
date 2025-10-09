@@ -47,8 +47,6 @@ async def on_member_remove(member):
 async def on_message(message):
     if message.author == bot.user: # Ignore messages from the bot itself
         return # Prevent bot from responding to its own messages and causing loops
-    await bot.process_commands(message) # Ensure commands are still processed
-    
     
     msg = message.content.lower() # Convert message to lowercase for easier matching
     
@@ -62,6 +60,9 @@ async def on_message(message):
     elif "bye" in msg or "goodbye" in msg:
         await message.channel.send(f"Goodbye, {message.author.name}! See you next time.")
 
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f"Hello, {ctx.author.name}!, What can I do for you?")
 
 @bot.command()
 async def time(ctx):
