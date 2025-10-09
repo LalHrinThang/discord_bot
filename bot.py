@@ -28,6 +28,12 @@ quotes = [
 async def on_ready():
     print(f"Logged in as {bot.user.name} (ID: {bot.user.id})")
     
+@bot.event
+async def on_member_join(member):
+    channel = discord.utils.get(member.guild.text_channels, name="general")
+    if channel:
+        await channel.send(f"🎉 Welcome to the server, {member.mention}!")
+    
 @bot.command()
 async def hello(ctx):
     await ctx.send(f"Hello,{ctx.author.name}!")
