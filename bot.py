@@ -33,11 +33,16 @@ async def on_member_join(member):
     channel = discord.utils.get(member.guild.text_channels, name="general")
     if channel:
         await channel.send(f"🎉 Welcome to the server, {member.mention}!")
-    
+        
+@bot.event
+async def on_member_remove(member):
+    channel = discord.utils.get(member.guild.text_channels, name="general")
+    if channel:
+        await channel.send(f"👋 {member.mention} has left the server.")    
 @bot.command()
 async def hello(ctx):
-    await ctx.send(f"Hello,{ctx.author.name}!")
-    
+    await ctx.send(f"Hello, {ctx.author.name}!")
+
 @bot.command()
 async def time(ctx):
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
