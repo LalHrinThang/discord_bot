@@ -38,7 +38,30 @@ async def on_member_join(member):
 async def on_member_remove(member):
     channel = discord.utils.get(member.guild.text_channels, name="general")
     if channel:
-        await channel.send(f"👋 {member.mention} has left the server.")    
+        await channel.send(f"👋 {member.mention} has left the server.")   
+        
+
+# Respond Messages to chat
+
+@bot.event
+async def on_message(message):
+    if message.author == bot.user: # Ignore messages from the bot itself
+        return # Prevent bot from responding to its own messages and causing loops
+    await bot.process_commands(message) # Ensure commands are still processed
+    
+    
+    msg = message.content.lower() # Convert message to lowercase for easier matching
+    
+    if "hello" in msg or "hi" in msg:
+        await message.channel.send(f"Hey there, {message.author.name}!")
+    elif "how are you" in msg:
+        await message.channel.send("I'm just a bot, but thanks for asking!")
+    elif "inspire me" in msg:
+        quote = random.choice(quotes)
+        await message.channel.send(quote)
+    elif "bye" in msg or "goodbye" in msg:
+        await message.channel.send(f"Goodbye, {message.author.name}! See you next time.")
+
 @bot.command()
 async def hello(ctx):
     await ctx.send(f"Hello, {ctx.author.name}!")
