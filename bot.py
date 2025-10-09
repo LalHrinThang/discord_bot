@@ -11,6 +11,8 @@ TOKEN = os.getenv("DISCORD_TOKEN")
 # Set up intents
 intents = discord.Intents.default()
 intents.message_content = True  # Enable access to message content  
+intents.members = True # Enable access to member information
+
 
 bot = commands.Bot(command_prefix="/", intents=intents)
 
